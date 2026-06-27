@@ -5,7 +5,6 @@ import { supabase } from "@/lib/supabase";
 import {
   CommandCenterStats,
   LiveCase,
-  VolunteerTask,
   TrustCheckReport,
   AuditLog,
   ZoneSummary,
@@ -17,7 +16,6 @@ import StatsGrid from "@/components/StatsGrid";
 import SearchPanel from "@/components/SearchPanel";
 import LiveCasesQueue from "@/components/LiveCasesQueue";
 import LiveCaseDetail from "@/components/LiveCaseDetail";
-import VolunteerTasksPanel from "@/components/VolunteerTasksPanel";
 import VulnerableQueue from "@/components/VulnerableQueue";
 import ZoneSummaryPanel from "@/components/ZoneSummaryPanel";
 import FullMapView from "@/components/FullMapView";
@@ -34,7 +32,6 @@ export default function CommandCenter() {
   // Live data collections
   const [liveCases, setLiveCases] = useState<LiveCase[]>([]);
   const [newLiveCaseIds, setNewLiveCaseIds] = useState<Set<string>>(new Set());
-  const [tasks, setTasks] = useState<VolunteerTask[]>([]);
   const [trustReports, setTrustReports] = useState<TrustCheckReport[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
   const [zones, setZones] = useState<ZoneSummary[]>([]);
@@ -67,14 +64,12 @@ export default function CommandCenter() {
   }, []);
 
   const loadInitialData = useCallback(async () => {
-    const [liveRes, taskRes, trustRes, auditRes] = await Promise.all([
+    const [liveRes, trustRes, auditRes] = await Promise.all([
       supabase.from("live_cases").select("*").eq("status", "open").order("created_at", { ascending: false }).limit(200),
-      supabase.from("volunteer_tasks").select("*").order("created_at", { ascending: false }).limit(200),
       supabase.from("trust_check_reports").select("*").order("created_at", { ascending: false }).limit(100),
       supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(100),
     ]);
     if (liveRes.data) setLiveCases(liveRes.data as LiveCase[]);
-    if (taskRes.data) setTasks(taskRes.data as VolunteerTask[]);
     if (trustRes.data) setTrustReports(trustRes.data as TrustCheckReport[]);
     if (auditRes.data) setAuditLogs(auditRes.data as AuditLog[]);
   }, []);
@@ -100,15 +95,6 @@ export default function CommandCenter() {
         } else if (payload.eventType === "DELETE") {
           setLiveCases((prev) => prev.filter((x) => x.id !== (payload.old as LiveCase).id));
         }
-      })
-      .on("postgres_changes", { event: "*", schema: "public", table: "volunteer_tasks" }, (payload) => {
-        if (payload.eventType === "INSERT") {
-          setTasks((prev) => [payload.new as VolunteerTask, ...prev]);
-          loadStats();
-        } else if (payload.eventType === "UPDATE") {
-          setTasks((prev) => prev.map((x) => x.id === (payload.new as VolunteerTask).id ? payload.new as VolunteerTask : x));
-        }
-        loadZones();
       })
       .on("postgres_changes", { event: "*", schema: "public", table: "trust_check_reports" }, (payload) => {
         if (payload.eventType === "INSERT") {
@@ -144,7 +130,6 @@ export default function CommandCenter() {
   };
 
   const openLiveCount = liveCases.filter((c) => c.status === "open").length;
-  const openTaskCount = tasks.filter((t) => ["new", "accepted", "en_route", "on_scene", "escalated"].includes(t.status)).length;
   const trustHighCount = trustReports.filter((r) => r.risk_level === "high_concern" && r.status === "open").length;
 
   const renderSection = () => {
@@ -165,8 +150,6 @@ export default function CommandCenter() {
           );
         }
         return <LiveCasesQueue cases={liveCases} newIds={newLiveCaseIds} />;
-      case "tasks":
-        return <VolunteerTasksPanel tasks={tasks} />;
       case "vulnerable":
         return <VulnerableQueue />;
       case "map":
@@ -193,7 +176,6 @@ export default function CommandCenter() {
         onChange={(s) => { setMapSelectedCase(null); setActiveSection(s); }}
         liveCaseCount={openLiveCount}
         trustHighCount={trustHighCount}
-        openTaskCount={openTaskCount}
       />
 
       <main className="flex-1 flex flex-col overflow-hidden">

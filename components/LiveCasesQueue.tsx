@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { LiveCase } from "@/lib/types";
-import AssignTaskModal from "./AssignTaskModal";
 import LiveCaseDetail from "./LiveCaseDetail";
 
 const SOURCE_LABELS: Record<string, string> = {
@@ -27,7 +26,6 @@ interface LiveCasesQueueProps {
 
 export default function LiveCasesQueue({ cases, newIds }: LiveCasesQueueProps) {
   const [selected, setSelected] = useState<LiveCase | null>(null);
-  const [taskTarget, setTaskTarget] = useState<LiveCase | null>(null);
   const [filterSource, setFilterSource] = useState<string>("all");
 
   const filtered =
@@ -126,26 +124,11 @@ export default function LiveCasesQueue({ cases, newIds }: LiveCasesQueueProps) {
                 </div>
               </div>
 
-              <div className="mt-2 flex gap-2" onClick={(e) => e.stopPropagation()}>
-                <button
-                  className="neo-btn bg-orange-500 text-white text-xs px-3 py-1"
-                  onClick={() => setTaskTarget(c)}
-                >
-                  + Assign Task
-                </button>
-              </div>
             </div>
           ))}
         </div>
       )}
 
-      {taskTarget && (
-        <AssignTaskModal
-          liveCaseId={taskTarget.id}
-          defaultZone={taskTarget.zone_name ?? ""}
-          onClose={() => setTaskTarget(null)}
-        />
-      )}
     </div>
   );
 }

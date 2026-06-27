@@ -6,7 +6,6 @@ const NAV_ITEMS: { id: NavSection; label: string }[] = [
   { id: "overview",    label: "Overview"         },
   { id: "search",      label: "Search Cases"     },
   { id: "live-cases",  label: "Live Cases"       },
-  { id: "tasks",       label: "Volunteer Tasks"  },
   { id: "vulnerable",  label: "Vulnerable Queue" },
   { id: "map",         label: "Command Map"      },
   { id: "zones",       label: "Zone Summary"     },
@@ -19,14 +18,12 @@ interface SidebarProps {
   onChange: (section: NavSection) => void;
   liveCaseCount?: number;
   trustHighCount?: number;
-  openTaskCount?: number;
 }
 
-export default function Sidebar({ active, onChange, liveCaseCount, trustHighCount, openTaskCount }: SidebarProps) {
+export default function Sidebar({ active, onChange, liveCaseCount, trustHighCount }: SidebarProps) {
   const badgeFor = (id: NavSection) => {
     if (id === "live-cases" && liveCaseCount) return liveCaseCount;
     if (id === "trust-check" && trustHighCount) return trustHighCount;
-    if (id === "tasks" && openTaskCount) return openTaskCount;
     return null;
   };
 

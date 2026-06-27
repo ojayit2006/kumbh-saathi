@@ -23,6 +23,7 @@ const FILTER_BTNS: FilterBtn[] = [
   { key: "police",      emoji: "🚔", label: "Police",      count: 14,   activeColor: "bg-green-600 text-white border-green-800" },
   { key: "chokepoints", emoji: "🚧", label: "Chokepoints", count: 85,   activeColor: "bg-orange-500 text-white border-orange-700" },
   { key: "liveCases",   emoji: "🚨", label: "Live Cases",  count: null, activeColor: "bg-red-600 text-white border-red-800" },
+  { key: "zones",       emoji: "🔵", label: "Zones",       count: null, activeColor: "bg-purple-600 text-white border-purple-800" },
 ];
 
 interface FullMapViewProps {
@@ -32,7 +33,7 @@ interface FullMapViewProps {
 }
 
 export default function FullMapView({ liveCases, zones, onSelectCase }: FullMapViewProps) {
-  const [layers, setLayers] = useState<LayerState>({ cctv: true, police: true, chokepoints: true, liveCases: true });
+  const [layers, setLayers] = useState<LayerState>({ cctv: true, police: true, chokepoints: true, liveCases: true, zones: true });
   const [mapHeight, setMapHeight] = useState<number | null>(null);
 
   useEffect(() => {
@@ -44,8 +45,11 @@ export default function FullMapView({ liveCases, zones, onSelectCase }: FullMapV
 
   const toggle = (key: keyof LayerState) => setLayers((p) => ({ ...p, [key]: !p[key] }));
   const openLive = liveCases.filter((c) => c.status === "open");
-  const countFor = (key: keyof LayerState, def: number | null) =>
-    key === "liveCases" ? openLive.length : (def ?? 0);
+  const countFor = (key: keyof LayerState, def: number | null) => {
+    if (key === "liveCases") return openLive.length;
+    if (key === "zones") return zones.length;
+    return def ?? 0;
+  };
 
   return (
     <div>
@@ -105,23 +109,6 @@ export default function FullMapView({ liveCases, zones, onSelectCase }: FullMapV
         )}
       </div>
 
-      {/* Zone strip */}
-      {zones.length > 0 && (
-        <div className="mt-3 overflow-x-auto pb-1">
-          <div className="flex gap-2" style={{ minWidth: "max-content" }}>
-            {zones.map((z) => (
-              <div key={z.zone_name} className="neo-card px-3 py-2 text-xs flex-shrink-0">
-                <div className="font-black mb-1 whitespace-nowrap">{z.zone_name}</div>
-                <div className="flex gap-3 text-gray-600">
-                  <span>📷 {z.camera_count}</span>
-                  <span className={z.live_case_count > 0 ? "text-red-600 font-bold" : ""}>🚨 {z.live_case_count}</span>
-                  <span>📋 {z.open_task_count}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   );
 }

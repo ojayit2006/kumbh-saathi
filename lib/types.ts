@@ -151,7 +151,6 @@ export type NavSection =
   | "overview"
   | "search"
   | "live-cases"
-  | "tasks"
   | "vulnerable"
   | "map"
   | "zones"

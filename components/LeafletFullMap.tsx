@@ -32,6 +32,7 @@ export interface LayerState {
   police: boolean;
   chokepoints: boolean;
   liveCases: boolean;
+  zones: boolean;
 }
 
 interface Props {
@@ -112,19 +113,51 @@ export default function LeafletFullMap({ liveCases, zoneCentroids, layers, onSel
     const policeSource = new VectorSource();
     const chopSource = new VectorSource();
     const caseSource = new VectorSource();
+    const zoneSource = new VectorSource();
 
     const cctvLayer = new VectorLayer({ source: cctvSource, style: cctvStyle(), visible: layers.cctv });
-    const policeLayer = new VectorLayer({
-      source: policeSource,
-      style: emojiStyle("🚔", 22),
-      visible: layers.police,
-    });
+    const policeLayer = new VectorLayer({ source: policeSource, style: emojiStyle("🚔", 22), visible: layers.police });
     const chopLayer = new VectorLayer({ source: chopSource, visible: layers.chokepoints });
-    const caseLayer = new VectorLayer({ source: caseSource, visible: layers.liveCases });
+    const zoneLayer = new VectorLayer({ source: zoneSource, visible: layers.zones, zIndex: 5 });
+    const caseLayer = new VectorLayer({ source: caseSource, visible: layers.liveCases, zIndex: 10 });
 
-    layerRefs.current = { cctv: cctvLayer, police: policeLayer, chokepoints: chopLayer, liveCases: caseLayer };
+    layerRefs.current = { cctv: cctvLayer, police: policeLayer, chokepoints: chopLayer, liveCases: caseLayer, zones: zoneLayer };
 
     // ── Map ──────────────────────────────────────────────────────────────────
+    // ── Zone features ─────────────────────────────────────────────────────────
+    function syncZones() {
+      zoneSource.clear();
+      zoneCentroids.forEach((z) => {
+        const hasLive = z.live_case_count > 0;
+        const hasCritical = z.critical_live_case_count > 0;
+        const fillColor = hasCritical
+          ? "rgba(239,68,68,0.55)"
+          : hasLive
+          ? "rgba(249,115,22,0.55)"
+          : "rgba(107,114,128,0.35)";
+        const strokeColor = hasCritical ? "#ef4444" : hasLive ? "#f97316" : "#9ca3af";
+        const feat = new Feature({ geometry: new Point(fromLonLat([z.centroid_lng, z.centroid_lat])) });
+        feat.set("_type", "zone");
+        feat.set("_zone", z);
+        feat.setStyle(
+          new Style({
+            image: new CircleStyle({
+              radius: 22,
+              fill: new Fill({ color: fillColor }),
+              stroke: new Stroke({ color: strokeColor, width: 2 }),
+            }),
+            text: new Text({
+              text: z.zone_name.replace("Zone Area ", "Z"),
+              font: "bold 10px sans-serif",
+              fill: new Fill({ color: "#fff" }),
+            }),
+          })
+        );
+        zoneSource.addFeature(feat);
+      });
+    }
+    syncZones();
+
     const map = new Map({
       target: containerRef.current,
       layers: [
@@ -132,6 +165,7 @@ export default function LeafletFullMap({ liveCases, zoneCentroids, layers, onSel
         cctvLayer,
         policeLayer,
         chopLayer,
+        zoneLayer,
         caseLayer,
       ],
       overlays: [popup],
@@ -217,6 +251,18 @@ export default function LeafletFullMap({ liveCases, zoneCentroids, layers, onSel
         return;
       }
 
+      if (type === "zone") {
+        const z: ZoneCentroid = feat.get("_zone");
+        popupRef.current!.innerHTML =
+          `<div class="font-black text-sm">${z.zone_name}</div>` +
+          `<div class="text-xs text-gray-600 mt-1">📷 ${z.camera_count} cameras</div>` +
+          `<div class="text-xs ${z.critical_live_case_count > 0 ? "text-red-600 font-bold" : "text-gray-600"}">🚨 ${z.live_case_count} live cases${z.critical_live_case_count > 0 ? ` (${z.critical_live_case_count} critical)` : ""}</div>` +
+          `<div class="text-xs text-gray-600">📋 ${z.open_task_count} open tasks</div>`;
+        popup.setPosition(coord);
+        map.getView().animate({ center: fromLonLat([z.centroid_lng, z.centroid_lat]), zoom: 14, duration: 500 });
+        return;
+      }
+
       if (type === "police") {
         const name = feat.get("station_name") ?? feat.get("name") ?? "Police Station";
         popupRef.current!.innerHTML = `<div class="font-black text-sm">🚔 ${name}</div>`;
@@ -272,12 +318,34 @@ export default function LeafletFullMap({ liveCases, zoneCentroids, layers, onSel
     });
   }, [liveCases, zoneCentroids]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Sync zones when data changes
+  useEffect(() => {
+    const src = layerRefs.current.zones?.getSource();
+    if (!src) return;
+    src.clear();
+    zoneCentroids.forEach((z) => {
+      const hasLive = z.live_case_count > 0;
+      const hasCritical = z.critical_live_case_count > 0;
+      const fillColor = hasCritical ? "rgba(239,68,68,0.55)" : hasLive ? "rgba(249,115,22,0.55)" : "rgba(107,114,128,0.35)";
+      const strokeColor = hasCritical ? "#ef4444" : hasLive ? "#f97316" : "#9ca3af";
+      const feat = new Feature({ geometry: new Point(fromLonLat([z.centroid_lng, z.centroid_lat])) });
+      feat.set("_type", "zone");
+      feat.set("_zone", z);
+      feat.setStyle(new Style({
+        image: new CircleStyle({ radius: 22, fill: new Fill({ color: fillColor }), stroke: new Stroke({ color: strokeColor, width: 2 }) }),
+        text: new Text({ text: z.zone_name.replace("Zone Area ", "Z"), font: "bold 10px sans-serif", fill: new Fill({ color: "#fff" }) }),
+      }));
+      src.addFeature(feat);
+    });
+  }, [zoneCentroids]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Layer visibility
   useEffect(() => {
     layerRefs.current.cctv?.setVisible(layers.cctv);
     layerRefs.current.police?.setVisible(layers.police);
     layerRefs.current.chokepoints?.setVisible(layers.chokepoints);
     layerRefs.current.liveCases?.setVisible(layers.liveCases);
+    layerRefs.current.zones?.setVisible(layers.zones);
   }, [layers]);
 
   return (

@@ -82,7 +82,7 @@ export default function DuplicateReviewPanel() {
   return (
     <div>
       <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <h2 className="text-xl font-black uppercase tracking-wide">Duplicate Review Queue</h2>
+        <h2 className="text-xl font-black uppercase tracking-wide text-white">Duplicate Review Queue</h2>
         <div className="flex gap-2 items-center">
           <select
             className="neo-input text-sm py-1.5 w-auto"

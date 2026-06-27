@@ -30,14 +30,14 @@ export default function AuditLogPanel({ logs, loading }: AuditLogPanelProps) {
       ) : logs.length === 0 ? (
         <div className="neo-card p-8 text-center text-gray-500 font-bold">No audit events yet.</div>
       ) : (
-        <div className="space-y-1">
+        <div className="space-y-2">
           {logs.map((log) => (
-            <div key={log.id} className="flex items-start gap-3 py-2 border-b border-white/20">
-              <div className="text-[10px] text-white/50 font-mono w-32 flex-shrink-0 pt-0.5">
+            <div key={log.id} className="neo-card p-4 flex items-start gap-4">
+              <div className="text-[10px] text-gray-400 font-mono w-28 flex-shrink-0 pt-0.5 leading-relaxed">
                 {new Date(log.created_at).toLocaleTimeString()}
               </div>
               <div className="flex-1 min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2 mb-1">
                   <span
                     className={`status-badge text-[10px] ${
                       ACTION_COLORS[log.action ?? ""] ?? "bg-gray-100 text-gray-700"
@@ -49,10 +49,10 @@ export default function AuditLogPanel({ logs, loading }: AuditLogPanelProps) {
                     <span className="status-badge bg-red-100 text-red-700 text-[10px]">PII</span>
                   )}
                 </div>
-                <div className="text-xs text-white/80 mt-0.5">
-                  <span className="font-bold">{log.actor ?? "system"}</span>
+                <div className="text-xs text-gray-600">
+                  <span className="font-bold text-black">{log.actor ?? "system"}</span>
                   {log.entity_type && <span> · {log.entity_type}</span>}
-                  {log.entity_id && <span className="font-mono"> #{log.entity_id.slice(0, 8)}</span>}
+                  {log.entity_id && <span className="font-mono text-gray-400"> #{log.entity_id.slice(0, 8)}</span>}
                 </div>
               </div>
             </div>
