@@ -38,7 +38,7 @@ export default function StatsGrid({ stats, loading, onRefresh }: StatsGridProps)
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-black uppercase tracking-wide">Overview Stats</h2>
+        <h2 className="text-xl font-black uppercase tracking-wide text-white">Overview Stats</h2>
         <button
           className="neo-btn bg-black text-white text-xs px-3 py-2"
           onClick={onRefresh}
@@ -54,7 +54,7 @@ export default function StatsGrid({ stats, loading, onRefresh }: StatsGridProps)
         <div className="space-y-4">
           {/* Official Records */}
           <div>
-            <div className="text-xs font-black uppercase tracking-widest mb-2 text-gray-500">
+            <div className="text-xs font-black uppercase tracking-widest mb-2 text-white/60">
               Official Records (2,500 dataset)
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3">
@@ -73,7 +73,7 @@ export default function StatsGrid({ stats, loading, onRefresh }: StatsGridProps)
 
           {/* Live & Operational */}
           <div>
-            <div className="text-xs font-black uppercase tracking-widest mb-2 text-gray-500">
+            <div className="text-xs font-black uppercase tracking-widest mb-2 text-white/60">
               Live & Operational
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -85,7 +85,7 @@ export default function StatsGrid({ stats, loading, onRefresh }: StatsGridProps)
 
           {/* Spatial */}
           <div>
-            <div className="text-xs font-black uppercase tracking-widest mb-2 text-gray-500">
+            <div className="text-xs font-black uppercase tracking-widest mb-2 text-white/60">
               Spatial Coverage
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

@@ -11,8 +11,8 @@ export default function ZoneSummaryPanel({ zones, loading }: ZoneSummaryPanelPro
   return (
     <div>
       <div className="flex items-center gap-3 mb-4">
-        <h2 className="text-xl font-black uppercase tracking-wide">Zone Summary</h2>
-        <span className="text-sm text-gray-500 font-bold">Updates live with cases & tasks</span>
+        <h2 className="text-xl font-black uppercase tracking-wide text-white">Zone Summary</h2>
+        <span className="text-sm text-white/70 font-bold">Updates live with cases & tasks</span>
       </div>
 
       {loading ? (

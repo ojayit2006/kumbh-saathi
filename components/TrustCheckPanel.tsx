@@ -59,8 +59,8 @@ export default function TrustCheckPanel({ reports, onUpdate }: TrustCheckPanelPr
     <div>
       <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
         <div>
-          <h2 className="text-xl font-black uppercase tracking-wide">Trust Check Queue</h2>
-          <p className="text-xs text-gray-500 mt-1">Message / registry / report triage — not transaction detection.</p>
+          <h2 className="text-xl font-black uppercase tracking-wide text-white">Trust Check Queue</h2>
+          <p className="text-xs text-white/70 mt-1">Message / registry / report triage — not transaction detection.</p>
         </div>
         <select
           className="neo-input text-sm py-1.5 w-auto"

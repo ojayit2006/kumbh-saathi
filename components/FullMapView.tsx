@@ -52,8 +52,8 @@ export default function FullMapView({ liveCases, zones, onSelectCase }: FullMapV
       {/* Header + filter buttons */}
       <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
         <div>
-          <h2 className="text-xl font-black uppercase tracking-wide">Command Map</h2>
-          <p className="text-xs text-gray-500">Nashik Kumbh Mela — OpenStreetMap · live spatial overview</p>
+          <h2 className="text-xl font-black uppercase tracking-wide text-white">Command Map</h2>
+          <p className="text-xs text-white/70">Nashik Kumbh Mela — OpenStreetMap · live spatial overview</p>
         </div>
         <div className="flex gap-2 flex-wrap">
           {FILTER_BTNS.map(({ key, emoji, label, count, activeColor }) => (

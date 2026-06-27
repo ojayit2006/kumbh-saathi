@@ -41,13 +41,13 @@ export default function VulnerableQueue() {
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-black uppercase tracking-wide">Vulnerable Cases Queue</h2>
+        <h2 className="text-xl font-black uppercase tracking-wide text-white">Vulnerable Cases Queue</h2>
         <button className="neo-btn bg-orange-500 text-white text-sm px-4 py-2" onClick={load} disabled={loading}>
           {loading ? "Loading..." : loaded ? "↺ Refresh" : "Load Queue"}
         </button>
       </div>
 
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-white/75 mb-4">
         High-priority official cases: children, elderly, no name, no mobile, hospital transfers, unresolved.
       </p>
 

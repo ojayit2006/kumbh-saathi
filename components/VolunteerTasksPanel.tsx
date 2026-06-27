@@ -73,13 +73,13 @@ export default function VolunteerTasksPanel({ tasks }: VolunteerTasksPanelProps)
   return (
     <div>
       <div className="flex items-center justify-between mb-4">
-        <h2 className="text-xl font-black uppercase tracking-wide">Volunteer Task Monitor</h2>
+        <h2 className="text-xl font-black uppercase tracking-wide text-white">Volunteer Task Monitor</h2>
         <div className="flex items-center gap-2">
           <span className="flex h-3 w-3 relative">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-orange-500"></span>
           </span>
-          <span className="text-sm font-bold text-gray-500">Live updates from mobile app</span>
+          <span className="text-sm font-bold text-white/70">Live updates from mobile app</span>
         </div>
       </div>
 
@@ -91,7 +91,7 @@ export default function VolunteerTasksPanel({ tasks }: VolunteerTasksPanelProps)
         <div className="space-y-6">
           {active.length > 0 && (
             <div>
-              <div className="text-xs font-black uppercase tracking-widest text-gray-500 mb-3">
+              <div className="text-xs font-black uppercase tracking-widest text-white/70 mb-3">
                 Active Tasks ({active.length})
               </div>
               <div className="space-y-3">{active.map(renderTask)}</div>
@@ -100,7 +100,7 @@ export default function VolunteerTasksPanel({ tasks }: VolunteerTasksPanelProps)
 
           {completed.length > 0 && (
             <div>
-              <div className="text-xs font-black uppercase tracking-widest text-gray-500 mb-3">
+              <div className="text-xs font-black uppercase tracking-widest text-white/70 mb-3">
                 Completed / Cancelled ({completed.length})
               </div>
               <div className="space-y-3 opacity-60">{completed.map(renderTask)}</div>

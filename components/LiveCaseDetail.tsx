@@ -3,8 +3,10 @@
 import { useState, useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import { LiveCase, CaseUpdate } from "@/lib/types";
-import AssignTaskModal from "./AssignTaskModal";
 import SpatialContext from "./SpatialContext";
+import dynamic from "next/dynamic";
+
+const LocationMiniMap = dynamic(() => import("./LocationMiniMap"), { ssr: false });
 
 interface LiveCaseDetailProps {
   liveCase: LiveCase;
@@ -13,7 +15,6 @@ interface LiveCaseDetailProps {
 
 export default function LiveCaseDetail({ liveCase, onClose }: LiveCaseDetailProps) {
   const [updates, setUpdates] = useState<CaseUpdate[]>([]);
-  const [showTaskModal, setShowTaskModal] = useState(false);
   const [loadingUpdates, setLoadingUpdates] = useState(true);
 
   useEffect(() => {
@@ -99,18 +100,23 @@ export default function LiveCaseDetail({ liveCase, onClose }: LiveCaseDetailProp
       <div className="grid grid-cols-2 gap-x-6 mb-4">
         <Field label="Source" value={liveCase.source} />
         <Field label="Source Detail" value={liveCase.source_detail} />
-        <Field label="Gender" value={liveCase.gender} />
-        <Field label="Age Band" value={liveCase.age_band} />
-        <Field label="State / District" value={[liveCase.state, liveCase.district].filter(Boolean).join(", ")} />
-        <Field label="Language" value={liveCase.language} />
-        <Field label="Last Seen Location" value={liveCase.last_seen_location} />
-        <Field label="Zone" value={liveCase.zone_name} />
-        <Field label="Assigned To" value={liveCase.assigned_to} />
         <Field label="Case Type" value={liveCase.case_type} />
         <Field label="Reported At" value={new Date(liveCase.created_at).toLocaleString()} />
       </div>
 
-      <Field label="Physical Description" value={liveCase.physical_description} />
+      {/* Last Seen Location + map */}
+      <div className="py-3 mb-2">
+        <div className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-1">Last Seen Location</div>
+        <div className="text-sm font-semibold mb-2">{liveCase.last_seen_location || "—"}</div>
+        {liveCase.last_seen_location && (
+          <LocationMiniMap
+            locationText={liveCase.last_seen_location}
+            structuredData={liveCase.structured_data}
+            height={380}
+          />
+        )}
+      </div>
+
       <Field label="Raw Report" value={liveCase.raw_report} />
 
       {liveCase.private_verification_clues && liveCase.private_verification_clues.length > 0 && (
@@ -154,21 +160,10 @@ export default function LiveCaseDetail({ liveCase, onClose }: LiveCaseDetailProp
 
       {/* Actions */}
       <div className="mt-6 flex gap-3 flex-wrap">
-        <button className="neo-btn bg-orange-500 text-white px-5 py-2 text-sm" onClick={() => setShowTaskModal(true)}>
-          + Assign Task
-        </button>
         <button className="neo-btn bg-white text-black px-5 py-2 text-sm" onClick={onClose}>
           Close
         </button>
       </div>
-
-      {showTaskModal && (
-        <AssignTaskModal
-          liveCaseId={liveCase.id}
-          defaultZone={liveCase.zone_name ?? ""}
-          onClose={() => setShowTaskModal(false)}
-        />
-      )}
     </div>
   );
 }

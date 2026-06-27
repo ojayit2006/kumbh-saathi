@@ -187,7 +187,7 @@ export default function CommandCenter() {
   };
 
   return (
-    <div className="flex h-screen overflow-hidden bg-[#fafafa]">
+    <div className="flex h-screen overflow-hidden">
       <Sidebar
         active={activeSection}
         onChange={(s) => { setMapSelectedCase(null); setActiveSection(s); }}
@@ -199,8 +199,9 @@ export default function CommandCenter() {
       <main className="flex-1 flex flex-col overflow-hidden">
         {/* Top bar */}
         <div className="border-b-2 border-black bg-white px-6 py-3 flex items-center justify-between flex-shrink-0">
-          <div className="text-xs font-black uppercase tracking-widest text-gray-400">
-            Kumbh Saathi · Command Center · Web
+          <div>
+            <div className="text-xs font-black uppercase tracking-widest text-gray-400">Kumbh Saathi · Command Center</div>
+            <div className="text-xs font-medium text-orange-500 italic">kumbh ke saath bhi, kumbh ke baad bhi</div>
           </div>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1.5">
@@ -225,7 +226,7 @@ export default function CommandCenter() {
         )}
 
         {/* Content */}
-        <div className="flex-1 overflow-y-auto p-6">
+        <div className="flex-1 overflow-y-auto p-6 bg-black/30">
           {renderSection()}
         </div>
       </main>

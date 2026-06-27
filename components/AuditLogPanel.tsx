@@ -21,8 +21,8 @@ export default function AuditLogPanel({ logs, loading }: AuditLogPanelProps) {
   return (
     <div>
       <div className="flex items-center gap-3 mb-4">
-        <h2 className="text-xl font-black uppercase tracking-wide">Audit Log</h2>
-        <span className="text-sm text-gray-500 font-bold">Live — all command-center actions</span>
+        <h2 className="text-xl font-black uppercase tracking-wide text-white">Audit Log</h2>
+        <span className="text-sm text-white/70 font-bold">Live — all command-center actions</span>
       </div>
 
       {loading ? (
@@ -32,8 +32,8 @@ export default function AuditLogPanel({ logs, loading }: AuditLogPanelProps) {
       ) : (
         <div className="space-y-1">
           {logs.map((log) => (
-            <div key={log.id} className="flex items-start gap-3 py-2 border-b border-gray-100">
-              <div className="text-[10px] text-gray-400 font-mono w-32 flex-shrink-0 pt-0.5">
+            <div key={log.id} className="flex items-start gap-3 py-2 border-b border-white/20">
+              <div className="text-[10px] text-white/50 font-mono w-32 flex-shrink-0 pt-0.5">
                 {new Date(log.created_at).toLocaleTimeString()}
               </div>
               <div className="flex-1 min-w-0">
@@ -49,7 +49,7 @@ export default function AuditLogPanel({ logs, loading }: AuditLogPanelProps) {
                     <span className="status-badge bg-red-100 text-red-700 text-[10px]">PII</span>
                   )}
                 </div>
-                <div className="text-xs text-gray-600 mt-0.5">
+                <div className="text-xs text-white/80 mt-0.5">
                   <span className="font-bold">{log.actor ?? "system"}</span>
                   {log.entity_type && <span> · {log.entity_type}</span>}
                   {log.entity_id && <span className="font-mono"> #{log.entity_id.slice(0, 8)}</span>}

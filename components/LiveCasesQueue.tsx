@@ -48,12 +48,12 @@ export default function LiveCasesQueue({ cases, newIds }: LiveCasesQueueProps) {
     <div>
       <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-black uppercase tracking-wide">Live Cases Queue</h2>
+          <h2 className="text-xl font-black uppercase tracking-wide text-white">Live Cases Queue</h2>
           <span className="flex h-3 w-3">
             <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500 animate-ping absolute" />
             <span className="relative inline-flex rounded-full h-3 w-3 bg-red-600" />
           </span>
-          <span className="text-sm font-bold text-gray-500">{cases.length} open</span>
+          <span className="text-sm font-bold text-white/70">{cases.length} open</span>
         </div>
 
         <select

@@ -56,8 +56,8 @@ export default function SearchPanel() {
 
   return (
     <div>
-      <h2 className="text-xl font-black uppercase tracking-wide mb-4">Cross-Center Search</h2>
-      <p className="text-sm text-gray-600 mb-4 font-medium">
+      <h2 className="text-xl font-black uppercase tracking-wide text-white mb-4">Cross-Center Search</h2>
+      <p className="text-sm text-white/75 mb-4 font-medium">
         Search across all reporting centers simultaneously.
       </p>
 
@@ -87,7 +87,7 @@ export default function SearchPanel() {
       {/* Results */}
       {searched && (
         <div>
-          <div className="text-xs font-black uppercase tracking-widest text-gray-500 mb-3">
+          <div className="text-xs font-black uppercase tracking-widest text-white/70 mb-3">
             {results.length} result{results.length !== 1 ? "s" : ""} for &quot;{query}&quot;
           </div>
 
